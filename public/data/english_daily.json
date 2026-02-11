@@ -1,0 +1,19 @@
+{
+  "categories": ["Markets", "Banking", "Economy", "SEBI/Regulation", "Tech in Finance", "Cybersecurity", "ESG"],
+  "topics": [
+    {
+      "id": "d1",
+      "category": "SEBI/Regulation",
+      "title": "Investor protection mechanisms in Indian markets",
+      "whyUseful": "Gives strong content for essays + helps in formal tone writing (grievance redressal, market integrity).",
+      "sourceHint": "SEBI investor education pages + recent SEBI press releases summary"
+    },
+    {
+      "id": "d2",
+      "category": "Markets",
+      "title": "Primary market vs secondary market and their role",
+      "whyUseful": "Very common in finance writing; lets you give crisp definitions and examples in essays.",
+      "sourceHint": "Basics of stock market chapters + exchange education material"
+    }
+  ]
+}

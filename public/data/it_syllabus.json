@@ -1,0 +1,582 @@
+[
+{
+  "name": "Algorithms",
+  "blocks": [
+    {
+      "id": "alg_000_overview",
+      "title": "Algorithms Syllabus Map (What SEBI Actually Tests)",
+      "tags": ["overview", "sebi", "mcq", "dry run"],
+      "content": "SEBI IT (Algorithms 30 marks) typically tests:\n\n1) Sorting (dry-run, best/worst case, stability, in-place)\n2) Searching (binary search variations, bounds, mid overflow)\n3) Divide & Conquer (merge/quick, recurrence, master theorem basics)\n4) Greedy (when it works vs when it fails)\n5) Dynamic Programming (state, transition, memo vs tab)\n6) Backtracking (recursion tree, pruning)\n7) Pattern Searching (naive, KMP, Z algorithm, hashing basics)\n\nWhat SEBI MCQs look like:\n- Logic flow completion (fill missing line in code)\n- Dry run output for loops/recursion\n- Identify time complexity\n- Choose correct algorithm for scenario\n- Find bug/off-by-one\n- Data analysis style (interpret algorithm behavior)\n\nHigh ROI focus:\n- Sorting + Binary Search + DP basics + recursion tracing\n- Common pitfalls: integer overflow in mid, wrong loop boundaries, forgetting base cases, incorrect pivot logic\n"
+    },
+
+    {
+      "id": "alg_010_sorting_compare",
+      "title": "Sorting Comparison (Stability, In-place, Adaptive, Time/Space)",
+      "tags": ["sorting", "stability", "in-place", "adaptive", "complexity"],
+      "content": "Key properties:\n- Stable: equal elements keep original relative order.\n- In-place: uses O(1) extra memory (ignoring recursion stack).\n- Adaptive: faster on nearly sorted input.\n\nQuick table (most asked):\n1) Bubble Sort:\n   - Stable ✓, In-place ✓, Adaptive ✓ (with early stop)\n   - Best: O(n) (already sorted), Worst: O(n^2)\n2) Selection Sort:\n   - Stable ✗ (swaps can break order), In-place ✓, Adaptive ✗\n   - Best/Worst: O(n^2)\n3) Insertion Sort:\n   - Stable ✓, In-place ✓, Adaptive ✓\n   - Best: O(n), Worst: O(n^2)\n4) Merge Sort:\n   - Stable ✓, In-place ✗ (standard), Time: O(n log n), Space: O(n)\n5) Quick Sort:\n   - Stable ✗, In-place ✓ (typical), Avg: O(n log n), Worst: O(n^2)\n6) Heap Sort:\n   - Stable ✗, In-place ✓, Time: O(n log n)\n\nSEBI traps:\n- Heapify build is O(n), not O(n log n).\n- Quick sort worst-case when pivot repeatedly smallest/largest.\n- Stability is about EQUAL elements only.\n\nMCQ angles:\n- Which is stable?\n- Which is adaptive?\n- Which guarantees O(n log n)? (Merge/Heap)\n- Which uses extra memory? (Merge)\n"
+    },
+
+    {
+      "id": "alg_011_bubble_selection_insertion",
+      "title": "Bubble vs Selection vs Insertion (Dry Run + When to Use)",
+      "tags": ["sorting", "bubble", "selection", "insertion", "dry run"],
+      "content": "Bubble Sort idea: repeatedly swap adjacent inversions.\nOptimization: if no swap in a pass -> already sorted.\n\nSelection Sort idea: select min and place at front each pass.\nNot stable because min swap may jump over equal elements.\n\nInsertion Sort idea: take next item and insert in sorted prefix.\nBest for nearly sorted arrays, small n.\n\nInsertion sort core (Java-style):\nfor (int i=1;i<n;i++) {\n  int key = a[i];\n  int j=i-1;\n  while (j>=0 && a[j] > key) {\n    a[j+1] = a[j];\n    j--;\n  }\n  a[j+1] = key;\n}\n\nSEBI dry-run notes:\n- Insertion shifts, not swaps.\n- After i-th iteration: first i elements are sorted.\n\nMCQ angles:\n- Output after 2 passes of bubble/selection.\n- Count swaps or comparisons.\n- Identify stable vs unstable.\n"
+    },
+
+    {
+      "id": "alg_012_merge_sort",
+      "title": "Merge Sort (Divide & Conquer + Recurrence + Stability)",
+      "tags": ["merge sort", "divide and conquer", "recurrence", "stable"],
+      "content": "Merge sort:\n- Divide array into halves until size 1\n- Merge two sorted halves\n\nTime complexity:\nT(n) = 2T(n/2) + O(n) => O(n log n)\nSpace: O(n) auxiliary\nStable: YES (if merge chooses left element first when equal)\n\nMerge step key:\n- Use two pointers i (left), j (right)\n- Pick smaller; on equal pick LEFT first for stability\n\nSEBI traps:\n- If your merge uses \"<\" instead of \"<=\", stability may break.\n- Recurrence identification is common.\n\nMCQ angles:\n- Choose correct recurrence.\n- How many levels of recursion? log2(n)\n- Is it in-place? (No, standard)\n"
+    },
+
+    {
+      "id": "alg_013_quick_sort",
+      "title": "Quick Sort (Partition logic + Worst case + Dry Run)",
+      "tags": ["quick sort", "partition", "pivot", "worst case"],
+      "content": "Quick sort:\n- Choose pivot\n- Partition: elements < pivot to left, > pivot to right\n- Recursively sort partitions\n\nTypical complexities:\n- Average: O(n log n)\n- Worst: O(n^2) (already sorted + bad pivot choice)\nSpace: O(log n) average recursion stack\nNot stable.\n\nPartition (Lomuto-style simplified):\n- pivot = a[hi]\n- i = lo-1\n- for j=lo..hi-1:\n    if a[j] <= pivot: i++; swap(a[i],a[j])\n- swap(a[i+1], a[hi]); pivot index = i+1\n\nSEBI traps:\n- Using <= vs < changes partition behavior.\n- Pivot choice affects worst-case.\n- Off-by-one in partition loops is very common.\n\nMCQ angles:\n- Dry run one partition step.\n- Pivot final index.\n- Worst-case input for given pivot strategy.\n"
+    },
+
+    {
+      "id": "alg_014_heap_sort",
+      "title": "Heap Sort (Heapify O(n) + Extract max)",
+      "tags": ["heap sort", "heapify", "priority queue"],
+      "content": "Heap sort steps (max-heap):\n1) Build max heap from array\n2) Repeatedly swap a[0] with last element and reduce heap size\n3) Heapify root\n\nKey fact:\n- Build heap is O(n), not O(n log n)\n- Each extraction heapify is O(log n), done n times -> O(n log n)\n\nSpace: O(1) extra (in-place)\nStable: NO\n\nSEBI traps:\n- Many think build is O(n log n). Wrong.\n\nMCQ angles:\n- What property root holds? (max)\n- Complexity of heapify build.\n"
+    },
+
+    {
+      "id": "alg_020_searching_linear_binary",
+      "title": "Searching: Linear vs Binary (Preconditions + Mid Overflow)",
+      "tags": ["searching", "binary search", "precondition", "overflow"],
+      "content": "Linear search:\n- Works on unsorted array\n- Time: O(n)\n\nBinary search:\n- ONLY on sorted array\n- Time: O(log n)\n\nMid overflow fix:\nmid = l + (r - l) / 2\n(not (l + r)/2)\n\nBinary search template:\nwhile (l <= r) {\n  int mid = l + (r - l)/2;\n  if (a[mid] == x) return mid;\n  if (a[mid] < x) l = mid + 1;\n  else r = mid - 1;\n}\nreturn -1;\n\nSEBI traps:\n- Using while (l < r) can miss last element.\n- Wrong update: r = mid (instead of mid-1) causes infinite loop.\n\nMCQ angles:\n- Choose correct loop condition.\n- Predict number of comparisons.\n- Find bug in binary search snippet.\n"
+    },
+
+    {
+      "id": "alg_021_binary_search_variants",
+      "title": "Binary Search Variants: First/Last Occurrence, Lower/Upper Bound",
+      "tags": ["binary search", "lower bound", "upper bound", "first occurrence"],
+      "content": "First occurrence of x (sorted array with duplicates):\n- When found, move left to find earlier\n\nPseudo:\nans=-1\nwhile l<=r:\n  mid\n  if a[mid]==x: ans=mid; r=mid-1\n  else if a[mid]<x: l=mid+1\n  else r=mid-1\n\nLower bound = first index where a[i] >= x\nUpper bound = first index where a[i] > x\nCount of x = upperBound(x) - lowerBound(x)\n\nSEBI traps:\n- Confusing lower bound with first occurrence when x not present.\n- Bound functions return insertion position.\n\nMCQ angles:\n- Given array + x, find lower/upper bound.\n- Count duplicates using bounds.\n"
+    },
+
+    {
+      "id": "alg_030_divide_conquer_master",
+      "title": "Divide & Conquer + Master Theorem (SEBI-level)",
+      "tags": ["divide and conquer", "recurrence", "master theorem"],
+      "content": "Divide & Conquer structure:\nT(n) = a T(n/b) + f(n)\n\nCommon recurrences:\n1) Merge sort: T(n)=2T(n/2)+n => O(n log n)\n2) Binary search: T(n)=T(n/2)+1 => O(log n)\n3) Quick sort average: ~2T(n/2)+n => O(n log n)\n\nMaster theorem intuition (SEBI-level):\nCompare f(n) with n^(log_b a)\n- If f(n) smaller => dominated by recursion => O(n^(log_b a))\n- If f(n) same order => O(n^(log_b a) log n)\n- If f(n) larger => dominated by f(n)\n\nSEBI traps:\n- Wrongly apply master when n reduces by 1 (not /b).\n\nMCQ angles:\n- Choose correct complexity for given recurrence.\n"
+    },
+
+    {
+      "id": "alg_040_greedy_intro",
+      "title": "Greedy Algorithms (When Greedy Works vs Fails)",
+      "tags": ["greedy", "optimal substructure", "counterexample"],
+      "content": "Greedy strategy:\n- Take locally optimal choice hoping for global optimal\n\nGreedy works when:\n- Greedy-choice property holds\n- Optimal substructure exists\n\nClassic greedy problems:\n1) Activity Selection\n2) Fractional Knapsack\n3) Huffman Coding\n4) Minimum Spanning Tree (Kruskal/Prim)\n\nGreedy fails example:\n0/1 Knapsack (greedy by value/weight can be wrong)\n\nSEBI MCQ patterns:\n- Identify if problem is greedy or DP.\n- Choose correct greedy step.\n- Provide counterexample reasoning.\n"
+    },
+
+    {
+      "id": "alg_041_activity_selection",
+      "title": "Greedy: Activity Selection (Earliest finish time)",
+      "tags": ["greedy", "activity selection", "interval scheduling"],
+      "content": "Problem: select max number of non-overlapping activities.\nEach activity has (start, finish).\n\nCorrect greedy choice:\n- Sort by finish time\n- Pick first activity\n- Then pick next activity whose start >= lastFinish\n\nWhy it works (intuition):\nEarliest finishing leaves maximum room for remaining.\n\nSEBI traps:\n- Sorting by start time is wrong.\n- Ensure start >= lastFinish (not >).\n\nMCQ angles:\n- Given intervals, choose selected set size.\n- What is sorting key?\n"
+    },
+
+    {
+      "id": "alg_042_fractional_knapsack",
+      "title": "Greedy: Fractional Knapsack (Value/Weight ratio)",
+      "tags": ["greedy", "knapsack", "fractional"],
+      "content": "Fractional Knapsack:\n- You can take fraction of an item.\n\nGreedy rule:\n- Sort items by value/weight descending\n- Take as much as possible in that order\n\nWorks because you can split items.\n\nSEBI trap:\n- This does NOT work for 0/1 knapsack.\n\nMCQ angles:\n- Compute max value for small items.\n- Identify correct sorting ratio.\n"
+    },
+
+    {
+      "id": "alg_050_dp_intro",
+      "title": "Dynamic Programming Basics (State, Transition, Memo vs Tab)",
+      "tags": ["dp", "memoization", "tabulation", "state transition"],
+      "content": "DP is used when:\n- Optimal substructure\n- Overlapping subproblems\n\nSteps:\n1) Define state: dp[i], dp[i][j], etc.\n2) Transition (recurrence)\n3) Base cases\n4) Order of computation\n\nMemoization:\n- Top-down recursion + cache\n- Easier to write, uses recursion stack\n\nTabulation:\n- Bottom-up iterative\n- Often faster, no recursion depth issues\n\nSEBI traps:\n- Forget base cases.\n- Wrong dp dimension.\n- Using recursion without memo -> exponential.\n\nMCQ angles:\n- Identify dp state.\n- Predict dp array values.\n- Time complexity from dp dimensions.\n"
+    },
+
+    {
+      "id": "alg_051_dp_fibonacci_climbing",
+      "title": "DP Examples: Fibonacci + Climbing Stairs (Classic)",
+      "tags": ["dp", "fibonacci", "climbing stairs"],
+      "content": "Fibonacci:\nF(n)=F(n-1)+F(n-2)\n\nNaive recursion: O(2^n)\nDP: O(n)\n\nClimbing stairs:\nWays(n)=Ways(n-1)+Ways(n-2)\nBase: Ways(0)=1, Ways(1)=1\n\nSpace optimized:\nprev2=1, prev1=1\nfor i=2..n:\n  cur=prev1+prev2\n  prev2=prev1\n  prev1=cur\n\nSEBI traps:\n- Base cases vary by definition; follow question carefully.\n\nMCQ angles:\n- Compute Ways(n) quickly.\n- Spot exponential vs linear.\n"
+    },
+
+    {
+      "id": "alg_052_dp_01_knapsack",
+      "title": "DP: 0/1 Knapsack (Very Important)",
+      "tags": ["dp", "0/1 knapsack", "2D dp"],
+      "content": "0/1 Knapsack:\n- Each item can be taken at most once.\n\nState:\ndp[i][w] = max value using first i items with capacity w\n\nTransition:\nIf weight[i] <= w:\n dp[i][w] = max(dp[i-1][w], value[i] + dp[i-1][w-weight[i]])\nElse:\n dp[i][w] = dp[i-1][w]\n\nComplexity:\nTime: O(nW), Space: O(nW)\nSpace optimization: 1D dp[w] from high->low\n\nSEBI traps:\n- If you iterate w low->high in 1D, you reuse same item multiple times (becomes unbounded knapsack).\n\nMCQ angles:\n- Fill small dp table.\n- Choose correct update direction.\n"
+    },
+
+    {
+      "id": "alg_053_dp_lcs",
+      "title": "DP: LCS (Longest Common Subsequence)",
+      "tags": ["dp", "lcs", "strings"],
+      "content": "LCS of strings A (len n), B (len m)\nState:\ndp[i][j] = LCS length of A[0..i-1] and B[0..j-1]\n\nTransition:\nIf A[i-1]==B[j-1]: dp[i][j]=1+dp[i-1][j-1]\nElse: dp[i][j]=max(dp[i-1][j], dp[i][j-1])\n\nBase: dp[0][*]=0, dp[*][0]=0\n\nComplexity: O(nm)\n\nSEBI traps:\n- Subsequence != substring (not necessarily contiguous).\n\nMCQ angles:\n- Given dp table, find LCS length.\n- Spot subsequence vs substring confusion.\n"
+    },
+
+    {
+      "id": "alg_060_backtracking_intro",
+      "title": "Backtracking (Recursion Tree + Pruning + SEBI Dry Run)",
+      "tags": ["backtracking", "recursion", "pruning"],
+      "content": "Backtracking explores choices and undoes them (DFS on solution space).\nUsed for:\n- N-Queens\n- Subset generation\n- Permutations\n- Sudoku\n\nGeneral template:\nbacktrack(state):\n  if goal: record\n  for choice in choices:\n    if valid(choice):\n      apply choice\n      backtrack(state)\n      undo choice\n\nSEBI traps:\n- Forget undo step -> wrong outputs\n- Base case wrong -> extra solutions\n- Pruning conditions often tested\n\nMCQ angles:\n- Count number of recursive calls for small input\n- Predict first 3 generated permutations\n"
+    },
+
+    {
+      "id": "alg_061_backtracking_subsets_perms",
+      "title": "Backtracking: Subsets vs Permutations (Key difference)",
+      "tags": ["backtracking", "subsets", "permutations", "dry run"],
+      "content": "Subsets:\n- Each element: choose include/exclude\n- Total subsets: 2^n\n\nPermutation:\n- Arrange elements in all orders\n- Total permutations: n!\n\nPermutation typical approach:\n- Use boolean used[n]\n- Or swap-based recursion\n\nSwap-based (idea):\npermute(i):\n  if i==n: output\n  for j=i..n-1:\n    swap(a[i],a[j])\n    permute(i+1)\n    swap(a[i],a[j]) // undo\n\nSEBI traps:\n- Duplicates: need set/skip to avoid repeated permutations\n\nMCQ angles:\n- Output order of recursion\n- Count of results for n=3,4\n"
+    },
+
+    {
+      "id": "alg_070_pattern_naive_kmp",
+      "title": "Pattern Searching: Naive vs KMP (LPS array concept)",
+      "tags": ["pattern searching", "kmp", "lps"],
+      "content": "Naive pattern search:\n- Try match pattern at every shift\n- Worst-case: O(nm)\n\nKMP:\n- Uses LPS (Longest Prefix Suffix) array for pattern\n- Avoids re-checking characters\n- Time: O(n + m)\n\nLPS meaning:\n- lps[i] = length of longest proper prefix of pat[0..i] that is also suffix\n\nSEBI trap:\n- \"proper prefix\" means not equal to whole string.\n\nMCQ angles:\n- Compute LPS for small pattern (e.g., 'ababaca')\n- Predict next comparison index after mismatch\n"
+    },
+
+    {
+      "id": "alg_071_pattern_hashing_rabin_karp",
+      "title": "Pattern Searching: Rabin-Karp (Rolling hash idea)",
+      "tags": ["pattern searching", "rabin karp", "hash"],
+      "content": "Rabin-Karp uses hashing:\n- Compute hash of pattern\n- Compute rolling hash of each length-m substring of text\n- If hashes match, verify actual string to avoid collision\n\nAverage: O(n + m)\nWorst-case (many collisions): O(nm)\n\nSEBI trap:\n- Hash match != guaranteed substring match (collision).\n\nMCQ angles:\n- Why verification needed after hash match?\n- What causes worst-case?\n"
+    },
+
+    {
+      "id": "alg_080_complexity_basics",
+      "title": "Time Complexity Basics (Loops, Nested loops, Recursion quick rules)",
+      "tags": ["complexity", "big-o", "dry run"],
+      "content": "Loop rules:\n1) for i=0..n-1 => O(n)\n2) Nested loops (n * n) => O(n^2)\n3) for (i=1; i<n; i*=2) => O(log n)\n4) for (i=n; i>0; i/=2) => O(log n)\n5) Two consecutive loops: O(n) + O(n) => O(n)\n\nRecursion:\n- T(n)=T(n-1)+1 => O(n)\n- T(n)=2T(n/2)+n => O(n log n)\n- Fibonacci recursion => O(2^n)\n\nSEBI traps:\n- log base doesn’t matter in Big-O.\n- Best/worst case questions appear.\n\nMCQ angles:\n- Determine time complexity from code snippet.\n- Identify which loop is log n.\n"
+    }
+  ]
+}
+,
+{
+  "name": "Data Structures",
+  "blocks": [
+    {
+      "id": "ds_000_overview",
+      "title": "Data Structures Map (40 marks) — What SEBI Tests",
+      "tags": ["overview", "sebi", "mcq", "dry run"],
+      "content": "SEBI IT (Data Structures ~40 marks) usually tests:\n\n1) Arrays + indexing + prefix sums\n2) Linked Lists (pointer moves, insert/delete, cycle)\n3) Stack/Queue (expression, next greater element, circular queue)\n4) Trees (traversals, height, properties)\n5) BST (insert/search/delete, inorder sorted)\n6) Heap (priority queue, heapify)\n7) Hashing (collision, load factor, probing)\n8) Matrix (indexing, traversal)\n9) JSON Objects (structure, parsing logic, key-value)\n\nQuestion patterns:\n- Dry-run outputs\n- Fill missing line in code\n- Complexity + memory\n- Corner cases (empty, 1 element, duplicates)\n\nHigh ROI:\n- Hashing + BST + Heap + Stack patterns\n"
+    },
+
+    {
+      "id": "ds_010_arrays_basics",
+      "title": "Arrays Basics: Indexing, Memory, Time Complexity",
+      "tags": ["array", "indexing", "complexity"],
+      "content": "Array:\n- Contiguous memory, fixed size\n- Access by index O(1)\n\nTime:\n- Access: O(1)\n- Search: O(n) (unsorted)\n- Insert/delete at end: O(1) amortized (dynamic array)\n- Insert/delete at middle: O(n) (shift required)\n\nSEBI traps:\n- Confusing array vs linked list insertion cost.\n- Dynamic arrays (ArrayList) resize cost happens occasionally but amortized O(1).\n\nMCQ angles:\n- Which operation is O(1)?\n- Output after shifting.\n"
+    },
+
+    {
+      "id": "ds_011_arrays_prefix_sum",
+      "title": "Prefix Sum: Range Sum Queries (Very Common)",
+      "tags": ["array", "prefix sum", "range queries"],
+      "content": "Prefix sum P:\nP[i] = a[0] + a[1] + ... + a[i]\n\nRange sum (l..r):\n- if l==0: P[r]\n- else: P[r] - P[l-1]\n\nBuild: O(n)\nEach query: O(1)\n\nSEBI traps:\n- Off-by-one errors in l,r.\n- Negative numbers still fine.\n\nMCQ angles:\n- Compute range sum quickly.\n- Build prefix array.\n"
+    },
+
+    {
+      "id": "ds_012_arrays_two_pointers",
+      "title": "Two Pointers: Sorted array techniques",
+      "tags": ["array", "two pointers", "sorted"],
+      "content": "Two-pointer pattern (sorted array):\n- i at start, j at end\n- adjust based on sum/condition\n\nExamples:\n- Pair with sum = X\n- Remove duplicates in-place\n- Partition-like operations\n\nSEBI traps:\n- Works best when array is sorted.\n- Always move one pointer each step to avoid infinite loop.\n\nMCQ angles:\n- Predict pointer movement.\n- Count iterations.\n"
+    },
+
+    {
+      "id": "ds_013_arrays_sliding_window",
+      "title": "Sliding Window: Fixed/Variable window",
+      "tags": ["array", "sliding window"],
+      "content": "Sliding window is used for subarray problems.\n\nFixed size k:\n- Maintain sum/window; move right by adding new and removing old.\n\nVariable window (often non-negative arrays):\n- Expand right to satisfy condition\n- Shrink left to restore constraint\n\nSEBI traps:\n- Variable window can fail with negative numbers in some problems.\n\nMCQ angles:\n- Max sum of size k.\n- First window meeting condition.\n"
+    },
+
+    {
+      "id": "ds_020_linked_list_basics",
+      "title": "Linked List Basics: Node, Traversal, Insert/Delete",
+      "tags": ["linked list", "pointer", "insert", "delete"],
+      "content": "Linked list:\n- Nodes store data + next pointer\n- Not contiguous memory\n\nTime:\n- Access by index: O(n)\n- Insert/delete at head: O(1)\n- Insert/delete after given node: O(1)\n- Search: O(n)\n\nCommon ops:\n- Insert at head\n- Insert at tail (need tail pointer for O(1))\n- Delete a node (need prev)\n\nSEBI traps:\n- Deleting requires updating pointers.\n- If deleting head, update head.\n\nMCQ angles:\n- Pointer after insertion\n- Output after delete\n"
+    },
+
+    {
+      "id": "ds_021_linked_list_reverse",
+      "title": "Reverse Linked List (Iterative) — Must Know",
+      "tags": ["linked list", "reverse"],
+      "content": "Reverse iterative:\nprev=null\ncur=head\nwhile cur!=null:\n  nxt=cur.next\n  cur.next=prev\n  prev=cur\n  cur=nxt\nhead=prev\n\nTime: O(n)\nSpace: O(1)\n\nSEBI traps:\n- Losing next pointer if you do cur.next=prev before saving nxt.\n\nMCQ angles:\n- Dry run 3-node list.\n- What is head after reversal?\n"
+    },
+
+    {
+      "id": "ds_022_linked_list_fast_slow",
+      "title": "Fast & Slow Pointers: Middle, Cycle Detection",
+      "tags": ["linked list", "fast slow", "cycle"],
+      "content": "Fast/slow pointer:\n- slow moves 1 step\n- fast moves 2 steps\n\nApplications:\n1) Find middle:\n- When fast reaches end, slow is middle.\n2) Detect cycle (Floyd):\n- If fast meets slow => cycle.\n3) Find cycle entry:\n- After meeting, set one pointer to head, move both 1 step; meeting point = entry.\n\nSEBI traps:\n- Handle null checks for fast and fast.next.\n\nMCQ angles:\n- Does list contain cycle?\n- Where is middle for even length?\n"
+    },
+
+    {
+      "id": "ds_023_linked_list_merge",
+      "title": "Merge Two Sorted Linked Lists (Logic flow)",
+      "tags": ["linked list", "merge", "sorted"],
+      "content": "Merge two sorted lists:\nUse dummy node.\ncur=dummy\nwhile a!=null and b!=null:\n  if a.val<=b.val: cur.next=a; a=a.next\n  else: cur.next=b; b=b.next\n  cur=cur.next\ncur.next = (a!=null)?a:b\nreturn dummy.next\n\nTime: O(n+m)\n\nSEBI traps:\n- Must move cur each step.\n- Use <= to preserve stability.\n\nMCQ angles:\n- Output merged list.\n"
+    },
+
+    {
+      "id": "ds_030_stack_basics",
+      "title": "Stack Basics: LIFO, Operations, Complexity",
+      "tags": ["stack", "lifo"],
+      "content": "Stack: Last-In First-Out\nOperations:\n- push, pop, peek/top\nTime: O(1)\n\nImplementation:\n- array + top index\n- linked list\n\nSEBI traps:\n- Underflow: pop on empty\n- Overflow in fixed array stack\n\nMCQ angles:\n- Sequence of push/pop and final top.\n"
+    },
+
+    {
+      "id": "ds_031_stack_expression",
+      "title": "Stack: Infix/Postfix/Prefix + Parentheses Matching",
+      "tags": ["stack", "expression", "parentheses"],
+      "content": "Parentheses matching:\n- Push opening brackets\n- For closing, top must match\n\nPostfix evaluation:\n- Read tokens\n- If operand push\n- If operator: pop b, pop a, push (a op b)\n\nSEBI traps:\n- Order matters: a op b where b is popped first.\n\nMCQ angles:\n- Evaluate postfix output\n- Check valid parentheses\n"
+    },
+
+    {
+      "id": "ds_032_stack_next_greater",
+      "title": "Monotonic Stack: Next Greater Element / Stock Span",
+      "tags": ["stack", "monotonic", "nge", "stock span"],
+      "content": "Next Greater Element (to right):\n- Maintain stack of indices with decreasing values\n- While stack not empty and a[i] > a[stackTop] => next greater found\n\nStock span:\n- Maintain decreasing stack\n- Span = i - lastGreaterIndex\n\nSEBI traps:\n- Use indices not values to compute distance.\n\nMCQ angles:\n- Compute NGE for small array.\n- Dry-run spans.\n"
+    },
+
+    {
+      "id": "ds_040_queue_basics",
+      "title": "Queue Basics: FIFO, Circular Queue",
+      "tags": ["queue", "fifo", "circular queue"],
+      "content": "Queue: First-In First-Out\nOperations:\n- enqueue (rear)\n- dequeue (front)\n\nCircular queue avoids wasted space:\n- front and rear wrap using mod\n\nSEBI traps:\n- Full condition for circular queue differs from empty.\n\nMCQ angles:\n- After operations, what are front/rear values?\n"
+    },
+
+    {
+      "id": "ds_041_deque_priority_queue",
+      "title": "Deque + Priority Queue (Where used)",
+      "tags": ["deque", "priority queue", "heap"],
+      "content": "Deque:\n- Insert/remove at both ends O(1)\nUsed in:\n- Sliding window maximum (monotonic deque)\n\nPriority Queue:\n- Fetch min/max element efficiently\nTypical implementation: heap\n\nSEBI angles:\n- Identify which DS for task (FIFO vs priority)\n"
+    },
+
+    {
+      "id": "ds_050_tree_basics",
+      "title": "Tree Basics: Terms (root, leaf, height, degree)",
+      "tags": ["tree", "basics", "height"],
+      "content": "Tree terms:\n- Root: top node\n- Parent/child\n- Leaf: no children\n- Height: max edges on path from node to leaf\n- Depth: edges from root to node\n\nBinary tree:\n- Each node has at most 2 children\n\nProperties:\n- Max nodes at level L (root level 0): 2^L\n- Max nodes in height h (edges): 2^(h+1)-1\n\nSEBI traps:\n- Height definitions (edges vs nodes) — read question carefully.\n\nMCQ angles:\n- Compute nodes/levels.\n"
+    },
+
+    {
+      "id": "ds_051_tree_traversals",
+      "title": "Tree Traversals: Inorder/Preorder/Postorder/Level-order",
+      "tags": ["tree", "traversal", "bfs", "dfs"],
+      "content": "DFS Traversals:\nPreorder: Root, Left, Right\nInorder: Left, Root, Right\nPostorder: Left, Right, Root\n\nBFS:\nLevel-order using queue.\n\nSEBI traps:\n- Reconstruct output given tree.\n- Inorder of BST is sorted.\n\nMCQ angles:\n- Given traversal outputs, identify tree property.\n"
+    },
+
+    {
+      "id": "ds_052_tree_height_diameter",
+      "title": "Height & Diameter (Conceptual + common confusion)",
+      "tags": ["tree", "height", "diameter"],
+      "content": "Height:\n- max depth from node to leaf\nDiameter:\n- maximum number of edges (or nodes) between any two nodes\nOften computed as:\ndiameter = max(diameterLeft, diameterRight, heightLeft + heightRight)\n\nSEBI traps:\n- Whether diameter counts edges or nodes.\n\nMCQ angles:\n- Find height/diameter for small tree.\n"
+    },
+
+    {
+      "id": "ds_060_bst_basics",
+      "title": "Binary Search Tree (BST) Basics + Properties",
+      "tags": ["bst", "property", "search"],
+      "content": "BST property:\nFor any node:\n- left subtree values < node value\n- right subtree values > node value\n\nSearch/Insert:\n- O(h) where h = height\nAverage: O(log n)\nWorst (skewed): O(n)\n\nInorder traversal of BST => sorted order.\n\nSEBI traps:\n- Handling duplicates (depends on convention: left or right).\n\nMCQ angles:\n- Is given tree a BST?\n- Output of inorder.\n"
+    },
+
+    {
+      "id": "ds_061_bst_insert_search_delete",
+      "title": "BST Insert/Search/Delete (3 cases in delete)",
+      "tags": ["bst", "delete", "inorder successor"],
+      "content": "BST insert/search: standard comparisons down the tree.\n\nDelete node cases:\n1) Leaf node: remove directly\n2) One child: replace node with child\n3) Two children:\n   - Replace with inorder successor (min in right subtree)\n   - Or inorder predecessor (max in left)\n   - Delete that successor node\n\nSEBI traps:\n- Successor is min in RIGHT subtree.\n- Ensure links updated correctly.\n\nMCQ angles:\n- Resulting tree after deleting key.\n"
+    },
+
+    {
+      "id": "ds_070_heap_basics",
+      "title": "Heap Basics: Min-Heap/Max-Heap, Heapify",
+      "tags": ["heap", "heapify", "priority queue"],
+      "content": "Heap:\n- Complete binary tree\n- Max-heap: parent >= children\n- Min-heap: parent <= children\n\nArray representation (0-based):\n- parent(i) = (i-1)/2\n- left(i) = 2i+1\n- right(i) = 2i+2\n\nHeapify:\n- Fix heap property from a node downward\nTime: O(log n)\n\nBuild heap: O(n)\n\nSEBI traps:\n- Many assume build heap O(n log n). Correct is O(n).\n\nMCQ angles:\n- Compute parent/child indices.\n- One step heapify result.\n"
+    },
+
+    {
+      "id": "ds_071_heap_priority_queue_ops",
+      "title": "Heap Operations: Insert, Extract, Decrease/Increase Key",
+      "tags": ["heap", "priority queue", "extract"],
+      "content": "Insert:\n- Add at end\n- Bubble up (heapify up)\nTime: O(log n)\n\nExtract min/max:\n- Remove root\n- Move last element to root\n- Heapify down\nTime: O(log n)\n\nSEBI traps:\n- After extract, heap size decreases.\n\nMCQ angles:\n- Output after two extracts.\n- What is top element?\n"
+    },
+
+    {
+      "id": "ds_080_hashing_basics",
+      "title": "Hashing Basics: Hash function, load factor, collisions",
+      "tags": ["hashing", "collision", "load factor"],
+      "content": "Hash table:\n- maps key -> index using hash function\n\nLoad factor α = n/m\nn=number of keys, m=number of buckets\n\nCollisions when two keys map to same index.\nHandling:\n1) Separate chaining\n2) Open addressing\n\nAverage time: O(1)\nWorst: O(n)\n\nSEBI traps:\n- Bad hash function -> clustering\n- High load factor increases collisions\n\nMCQ angles:\n- Identify collision resolution.\n- Compute load factor.\n"
+    },
+
+    {
+      "id": "ds_081_hashing_chaining",
+      "title": "Collision Handling: Separate Chaining",
+      "tags": ["hashing", "chaining"],
+      "content": "Separate chaining:\n- Each bucket stores a list (linked list / vector)\n- Insert at bucket list\n\nPros:\n- Simple\n- Works even when α > 1\n\nCons:\n- Extra memory for pointers\n- Worst case O(n)\n\nSEBI angles:\n- When chaining is preferable.\n- Expected time with good hash: O(1 + α)\n"
+    },
+
+    {
+      "id": "ds_082_hashing_open_addressing",
+      "title": "Collision Handling: Open Addressing (Linear/Quadratic/Double)",
+      "tags": ["hashing", "open addressing", "linear probing", "double hashing"],
+      "content": "Open addressing:\n- Store keys in table itself\n- On collision probe next slot\n\nLinear probing:\n(h(k) + i) mod m\n- Primary clustering problem\n\nQuadratic probing:\n(h(k) + i^2) mod m\n- Reduces primary clustering\n\nDouble hashing:\n(h1(k) + i*h2(k)) mod m\n- Best distribution, least clustering\n\nSEBI traps:\n- Open addressing requires empty slots (α < 1)\n\nMCQ angles:\n- Find probe sequence.\n- Identify clustering type.\n"
+    },
+
+    {
+      "id": "ds_083_hashing_rehashing",
+      "title": "Rehashing: When and Why",
+      "tags": ["hashing", "rehash", "resize"],
+      "content": "Rehashing occurs when load factor exceeds threshold (e.g., 0.7).\nSteps:\n- Create larger table (often double)\n- Re-insert all keys using new hash\n\nWhy needed:\n- Keeps operations near O(1)\n\nSEBI trap:\n- Rehashing cost is heavy but happens rarely => amortized O(1).\n\nMCQ angles:\n- What happens to indices after rehash? (change)\n"
+    },
+
+    {
+      "id": "ds_090_matrix_basics",
+      "title": "Matrix Basics: Indexing, Traversal, Common Patterns",
+      "tags": ["matrix", "2d array", "traversal"],
+      "content": "2D array indexing:\n- a[r][c]\n\nTraversal:\n- Row-wise\n- Column-wise\n\nCommon patterns:\n- Diagonal traversal\n- Spiral traversal\n- Transpose\n\nSEBI traps:\n- Confusing row/column index.\n- Off-by-one in loops.\n\nMCQ angles:\n- Dry run traversal order.\n- Output of transpose.\n"
+    },
+
+    {
+      "id": "ds_091_matrix_transpose_spiral",
+      "title": "Transpose + Spiral Traversal (Exam favorite)",
+      "tags": ["matrix", "transpose", "spiral"],
+      "content": "Transpose of matrix:\n- Swap a[i][j] with a[j][i]\nFor square matrix can do in-place.\n\nSpiral traversal boundaries:\n- top, bottom, left, right\nwhile top<=bottom and left<=right:\n  left->right (top row)\n  top++\n  top->bottom (right col)\n  right--\n  right->left (bottom row) if top<=bottom\n  bottom--\n  bottom->top (left col) if left<=right\n  left++\n\nSEBI traps:\n- Must check boundaries after each layer.\n\nMCQ angles:\n- Spiral output for 3x3.\n"
+    },
+
+    {
+      "id": "ds_100_json_basics",
+      "title": "JSON Objects: Structure, Types, Parsing Logic",
+      "tags": ["json", "objects", "key value", "parsing"],
+      "content": "JSON basics:\n- Object: { \"key\": value }\n- Array: [ value1, value2 ]\n\nValue types:\n- string, number, boolean, null\n- object, array\n\nKey points:\n- Keys are strings\n- JSON is data format, not code\n\nSEBI angles:\n- Identify valid JSON\n- Access nested fields\n- Convert JSON to map/list structures\n\nExample:\n{\n  \"name\": \"Harsh\",\n  \"scores\": {\"it\": 85, \"english\": 70},\n  \"tags\": [\"sebi\",\"mock\"]\n}\nAccess:\n- scores.it\n- tags[0]\n\nMCQ angles:\n- Find value at path.\n- Spot invalid JSON (single quotes, trailing comma).\n"
+    },
+
+    {
+      "id": "ds_101_json_common_errors",
+      "title": "JSON Common Errors (MCQ Spotting)",
+      "tags": ["json", "errors", "syntax"],
+      "content": "Invalid JSON examples:\n1) Single quotes:\n{'a':1}  ❌\n2) Trailing comma:\n{\"a\":1,}  ❌\n3) Unquoted key:\n{a:1}  ❌\n4) Comments:\n{ \"a\":1 // comment } ❌\n\nValid:\n{\"a\":1}\n{\"a\":null}\n{\"a\":[1,2,3]}\n\nSEBI angles:\n- Identify which is valid JSON.\n- What will parser fail on.\n"
+    },
+
+    {
+      "id": "ds_110_ds_choose_right",
+      "title": "Which Data Structure to Use? (Decision Table)",
+      "tags": ["choose ds", "interview", "mcq"],
+      "content": "Scenario -> Best DS:\n- Need fast search by key: HashMap\n- Need sorted + range queries: TreeMap / BST\n- Need min/max repeatedly: Heap (PriorityQueue)\n- Need undo/backtracking: Stack\n- Need BFS shortest path: Queue\n- Need sliding window max: Deque\n- Need dynamic insert/delete in middle with pointer: LinkedList\n- Need random access: Array/ArrayList\n\nSEBI MCQ angle:\n- Given scenario, choose DS.\n"
+    }
+  ]
+}
+,
+{
+  "name": "String Manipulation",
+  "blocks": [
+    {
+      "id": "str_000_overview",
+      "title": "String Manipulation Map (What SEBI Tests)",
+      "tags": ["overview", "sebi", "mcq"],
+      "content": "SEBI string section (~10 marks) typically tests:\n\n1) Length, substring, indexing\n2) String immutability (Java focus)\n3) StringBuilder vs String\n4) Regex basics\n5) Pattern matching\n6) Palindrome, reverse logic\n7) Search inside string\n8) Character frequency logic\n\nCommon patterns:\n- Predict output of code\n- Regex matching question\n- Dry-run substring indexes\n- Identify off-by-one error\n"
+    },
+
+    {
+      "id": "str_010_length_substring",
+      "title": "Length & Substring (Indexing Rules)",
+      "tags": ["substring", "length", "index"],
+      "content": "String indexing (0-based).\n\nLength:\ns.length()\n\nSubstring:\ns.substring(start, end)\n- start inclusive\n- end exclusive\n\nExample:\nString s = \"SEBI\";\ns.substring(1,3) => \"EB\"\n\nSEBI traps:\n- end index NOT included.\n- substring(0, length) returns full string.\n- substring(start) means start to end.\n\nMCQ angles:\n- What is output of substring(2,5)?\n- What happens if start > end? (Exception)\n"
+    },
+
+    {
+      "id": "str_011_charAt_indexOf",
+      "title": "charAt(), indexOf(), lastIndexOf()",
+      "tags": ["charAt", "indexOf", "search"],
+      "content": "charAt(i) => returns character at index i.\n\nindexOf(\"x\") => first occurrence index.\nlastIndexOf(\"x\") => last occurrence index.\nReturns -1 if not found.\n\nExample:\n\"banana\".indexOf(\"a\") => 1\n\"banana\".lastIndexOf(\"a\") => 5\n\nSEBI traps:\n- indexOf returns first match only.\n- Case sensitive.\n\nMCQ angles:\n- Predict returned index.\n- What happens if not found?\n"
+    },
+
+    {
+      "id": "str_012_equals_compare",
+      "title": "equals() vs == vs compareTo() (Very Important in Java)",
+      "tags": ["equals", "compareTo", "java strings"],
+      "content": "In Java:\n- == compares reference\n- equals() compares content\n- compareTo() lexicographic comparison\n\nExample:\nString a = \"SEBI\";\nString b = new String(\"SEBI\");\n\na == b -> false\n\na.equals(b) -> true\n\ncompareTo:\n\"abc\".compareTo(\"abd\") -> negative\n\nSEBI traps:\n- Many confuse == with equals.\n\nMCQ angles:\n- Output of string comparisons.\n"
+    },
+
+    {
+      "id": "str_013_string_immutability",
+      "title": "String Immutability (Why Important)",
+      "tags": ["immutability", "stringbuilder"],
+      "content": "Strings in Java are immutable.\n\nExample:\nString s = \"abc\";\ns.concat(\"d\");\nSystem.out.println(s);\nOutput: \"abc\" (original unchanged)\n\nBecause concat returns new string.\n\nUse StringBuilder for mutable strings.\n\nSEBI traps:\n- Forgetting reassignment: s = s.concat(\"d\");\n\nMCQ angles:\n- Predict output of concat.\n"
+    },
+
+    {
+      "id": "str_014_stringbuilder",
+      "title": "StringBuilder vs String",
+      "tags": ["stringbuilder", "mutable"],
+      "content": "StringBuilder:\n- Mutable\n- Faster for frequent modifications\n\nExample:\nStringBuilder sb = new StringBuilder(\"abc\");\nsb.append(\"d\");\nOutput: \"abcd\"\n\nTime complexity:\n- Append: amortized O(1)\n\nSEBI traps:\n- String concatenation in loop is expensive.\n\nMCQ angles:\n- Which is more efficient in loop?\n"
+    },
+
+    {
+      "id": "str_020_reverse_palindrome",
+      "title": "Reverse String & Palindrome Check",
+      "tags": ["reverse", "palindrome"],
+      "content": "Reverse using two pointers:\nint l=0, r=n-1;\nwhile(l<r) swap(s[l++], s[r--]);\n\nPalindrome:\nCompare s[l] and s[r] moving inward.\n\nTime: O(n)\n\nSEBI traps:\n- Case sensitivity.\n- Ignoring spaces/punctuation if not specified.\n\nMCQ angles:\n- Is \"madam\" palindrome?\n- Output after reverse logic.\n"
+    },
+
+    {
+      "id": "str_021_frequency_count",
+      "title": "Character Frequency (Hashing in Strings)",
+      "tags": ["frequency", "hashmap"],
+      "content": "Count frequency:\nUse array[26] for lowercase letters.\nOr HashMap<Character,Integer>.\n\nExample:\n\"aab\" -> {a:2, b:1}\n\nTime: O(n)\n\nSEBI traps:\n- ASCII vs lowercase mapping.\n\nMCQ angles:\n- Most frequent character.\n- Count of vowels.\n"
+    },
+
+    {
+      "id": "str_030_regex_basics",
+      "title": "Regex Basics (Anchors, Quantifiers)",
+      "tags": ["regex", "anchors", "quantifiers"],
+      "content": "Important regex symbols:\n^ start\n$ end\n. any char\n* zero or more\n+ one or more\n? optional\n\nExamples:\n^[0-9]+$ -> only digits\n^[A-Za-z]+$ -> only letters\n\nSEBI traps:\n- * allows zero occurrences.\n- + requires at least one.\n\nMCQ angles:\n- Does string match pattern?\n"
+    },
+
+    {
+      "id": "str_031_regex_character_classes",
+      "title": "Regex Character Classes & Shortcuts",
+      "tags": ["regex", "character class"],
+      "content": "[abc] -> matches a or b or c\n[^abc] -> not a,b,c\n\\d -> digit\n\\w -> word char\n\\s -> whitespace\n\nExample:\n^\\d{3}$ -> exactly 3 digits\n\nSEBI traps:\n- Forget escaping \\.\n- Confusing \\w with letters only (it includes digits + underscore).\n\nMCQ angles:\n- Identify correct pattern.\n"
+    },
+
+    {
+      "id": "str_040_string_search_algorithms",
+      "title": "Search Inside String (contains, startsWith, endsWith)",
+      "tags": ["contains", "search"],
+      "content": "Common methods:\ns.contains(\"abc\")\ns.startsWith(\"SE\")\ns.endsWith(\"BI\")\n\nCase sensitive.\n\nSEBI traps:\n- Contains returns boolean.\n\nMCQ angles:\n- Output true/false.\n"
+    },
+
+    {
+      "id": "str_050_split_trim_replace",
+      "title": "split(), trim(), replace()",
+      "tags": ["split", "replace"],
+      "content": "split(\" \") -> splits by space\ntrim() -> removes leading/trailing spaces\nreplace(\"a\",\"b\") -> replaces all occurrences\n\nExample:\n\" a b \".trim() -> \"a b\"\n\nSEBI traps:\n- split uses regex.\n\nMCQ angles:\n- Output after split.\n"
+    },
+
+    {
+      "id": "str_060_common_logic_questions",
+      "title": "Common Logic Problems (Anagram, Duplicate Removal)",
+      "tags": ["anagram", "logic"],
+      "content": "Anagram check:\n- Compare sorted strings OR\n- Compare frequency arrays\n\nRemove duplicates:\n- Use set\n- Or boolean visited[256]\n\nSEBI traps:\n- Case sensitivity matters.\n\nMCQ angles:\n- Identify if strings are anagrams.\n"
+    },
+
+    {
+      "id": "str_070_complexity_patterns",
+      "title": "String Time Complexity Patterns",
+      "tags": ["complexity"],
+      "content": "Common patterns:\n- Reverse: O(n)\n- Palindrome: O(n)\n- Nested loops on string: O(n^2)\n- Regex match: depends but often O(n)\n\nSEBI traps:\n- String concatenation in loop -> O(n^2)\n\nMCQ angles:\n- Identify complexity of code.\n"
+    }
+  ]
+}
+,
+{
+  "name": "OOP",
+  "blocks": [
+    {
+      "id": "oop_000_overview",
+      "title": "OOP Overview (What SEBI Tests in 20 Marks)",
+      "tags": ["overview", "sebi", "mcq"],
+      "content": "SEBI OOP section typically tests:\n\n1) Abstraction\n2) Encapsulation\n3) Inheritance\n4) Polymorphism\n5) Overloading vs Overriding\n6) Constructor chaining\n7) static, final, super, this\n8) Interfaces vs Abstract class\n9) Diamond problem\n10) Exception handling basics\n\nCommon MCQ styles:\n- Predict output of code\n- Identify compilation error\n- Choose correct statement\n- Which principle is used?\n"
+    },
+
+    {
+      "id": "oop_010_encapsulation",
+      "title": "Encapsulation (Data Hiding)",
+      "tags": ["encapsulation"],
+      "content": "Encapsulation:\n- Wrapping data + methods into a single unit (class)\n- Hiding internal details using access modifiers\n\nExample:\nprivate int age;\npublic void setAge(int age){ this.age = age; }\n\nBenefits:\n- Security\n- Control access\n\nSEBI traps:\n- Private variables cannot be accessed directly.\n- Need getters/setters.\n\nMCQ angles:\n- Which principle hides data? (Encapsulation)\n"
+    },
+
+    {
+      "id": "oop_011_abstraction",
+      "title": "Abstraction (Hiding Implementation)",
+      "tags": ["abstraction"],
+      "content": "Abstraction:\n- Show only essential features, hide implementation details.\n\nAchieved via:\n- Abstract class\n- Interface\n\nExample:\nabstract class Animal {\n  abstract void sound();\n}\n\nSEBI traps:\n- Cannot instantiate abstract class.\n- Abstract method has no body.\n\nMCQ angles:\n- Identify abstraction example.\n"
+    },
+
+    {
+      "id": "oop_020_inheritance",
+      "title": "Inheritance (IS-A relationship)",
+      "tags": ["inheritance"],
+      "content": "Inheritance allows one class to inherit properties of another.\n\nTypes:\n- Single\n- Multilevel\n- Hierarchical\n(Java does NOT support multiple inheritance via classes)\n\nExample:\nclass Dog extends Animal {}\n\nSEBI traps:\n- Constructor of parent runs first.\n- Use super() to call parent constructor.\n\nMCQ angles:\n- Which type of inheritance is shown?\n"
+    },
+
+    {
+      "id": "oop_021_super_this",
+      "title": "this vs super (Very Important)",
+      "tags": ["this", "super"],
+      "content": "this:\n- Refers to current object\n- Used to access instance variables\n\nsuper:\n- Refers to parent class\n- Used to call parent constructor or method\n\nExample:\nsuper(); // must be first line in constructor\n\nSEBI traps:\n- super() must be first statement.\n- this() also must be first statement.\n\nMCQ angles:\n- Compilation error questions.\n"
+    },
+
+    {
+      "id": "oop_030_polymorphism",
+      "title": "Polymorphism (Compile-time vs Runtime)",
+      "tags": ["polymorphism"],
+      "content": "Polymorphism:\n- One interface, multiple implementations.\n\nTypes:\n1) Compile-time (Overloading)\n2) Runtime (Overriding)\n\nRuntime example:\nAnimal a = new Dog();\na.sound(); // Dog's method called\n\nSEBI traps:\n- Method resolution in runtime polymorphism depends on object, not reference.\n\nMCQ angles:\n- Predict output using parent reference.\n"
+    },
+
+    {
+      "id": "oop_031_overloading",
+      "title": "Method Overloading",
+      "tags": ["overloading"],
+      "content": "Overloading:\n- Same method name\n- Different parameter list\n\nExample:\nadd(int a, int b)\nadd(double a, double b)\n\nRules:\n- Return type alone cannot differentiate.\n\nSEBI traps:\n- Same parameters but different return type => compile error.\n\nMCQ angles:\n- Identify valid overloading.\n"
+    },
+
+    {
+      "id": "oop_032_overriding",
+      "title": "Method Overriding",
+      "tags": ["overriding"],
+      "content": "Overriding:\n- Child class provides specific implementation of parent method.\n\nRules:\n- Same method signature\n- Cannot reduce access level\n- Use @Override annotation\n\nSEBI traps:\n- final method cannot be overridden.\n- static methods are not overridden (they are hidden).\n\nMCQ angles:\n- Predict output with overridden method.\n"
+    },
+
+    {
+      "id": "oop_033_static_final",
+      "title": "static and final Keywords",
+      "tags": ["static", "final"],
+      "content": "static:\n- Belongs to class, not object\n- Shared among all objects\n\nfinal:\n- final variable cannot change\n- final method cannot be overridden\n- final class cannot be inherited\n\nSEBI traps:\n- static methods cannot access non-static members directly.\n\nMCQ angles:\n- Compilation errors involving static/final.\n"
+    },
+
+    {
+      "id": "oop_040_interface_vs_abstract",
+      "title": "Interface vs Abstract Class (Comparison)",
+      "tags": ["interface", "abstract class"],
+      "content": "Interface:\n- All methods abstract (before Java 8)\n- Multiple inheritance allowed\n- No constructors\n\nAbstract class:\n- Can have abstract + concrete methods\n- Can have constructors\n\nSEBI traps:\n- Class can implement multiple interfaces.\n- Cannot extend multiple classes.\n\nMCQ angles:\n- Choose correct statement.\n"
+    },
+
+    {
+      "id": "oop_041_diamond_problem",
+      "title": "Diamond Problem (Why Java avoids it)",
+      "tags": ["diamond problem"],
+      "content": "Diamond problem occurs when:\nClass inherits from two classes having same method.\n\nJava solution:\n- No multiple inheritance via classes.\n- Multiple inheritance via interfaces allowed.\n\nSEBI trap:\n- If two interfaces provide default method, child must override.\n\nMCQ angles:\n- How Java resolves diamond problem?\n"
+    },
+
+    {
+      "id": "oop_050_constructor_chaining",
+      "title": "Constructor Chaining",
+      "tags": ["constructor", "chaining"],
+      "content": "Constructor chaining:\n- this() calls same class constructor\n- super() calls parent constructor\n\nRules:\n- Must be first statement.\n\nExecution order:\nParent constructor -> Child constructor\n\nSEBI traps:\n- If no explicit super(), default super() inserted.\n\nMCQ angles:\n- Predict constructor call order.\n"
+    },
+
+    {
+      "id": "oop_060_object_memory",
+      "title": "Object Creation & Memory (Heap vs Stack)",
+      "tags": ["memory", "heap", "stack"],
+      "content": "Memory:\n- Stack: method calls, local variables\n- Heap: objects\n\nExample:\nAnimal a = new Animal();\n- 'a' reference in stack\n- Object in heap\n\nSEBI traps:\n- Multiple references can point to same object.\n\nMCQ angles:\n- What happens when reference set to null?\n"
+    },
+
+    {
+      "id": "oop_070_exception_basics",
+      "title": "Exception Handling Basics",
+      "tags": ["exception"],
+      "content": "Exception hierarchy:\nThrowable\n- Error\n- Exception\n\nChecked vs Unchecked:\n- Checked must be handled or declared\n- RuntimeException unchecked\n\ntry-catch-finally block\n\nSEBI traps:\n- finally always executes (except JVM crash).\n- Order of catch blocks matters (child first).\n\nMCQ angles:\n- Compilation error in catch ordering.\n"
+    },
+
+    {
+      "id": "oop_080_solid_intro",
+      "title": "SOLID Principles (Basic Exam View)",
+      "tags": ["solid"],
+      "content": "S - Single Responsibility\nO - Open/Closed\nL - Liskov Substitution\nI - Interface Segregation\nD - Dependency Inversion\n\nSEBI focus:\n- Understand conceptually\n- Identify principle in scenario\n\nExample:\nIf subclass cannot replace parent without breaking functionality -> violates LSP.\n"
+    }
+  ]
+}
+
+]

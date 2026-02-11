@@ -1,0 +1,31 @@
+{
+  "essay": [
+    "AI in financial regulation: opportunities and risks.",
+    "Cybersecurity threats in banking systems and how to mitigate them.",
+    "Why data privacy matters for financial institutions."
+  ],
+  "precis": [
+    {
+      "title": "FinTech and Inclusion",
+      "passage": "Financial technology has expanded access to services through digital payments, low-cost remittances, and easy onboarding. However, rapid adoption also introduces risks such as fraud, weak consumer awareness, data misuse, and over-lending. Regulators must balance innovation with safeguards by enforcing KYC norms, transparency, grievance redressal, and cybersecurity requirements. Collaboration between banks, FinTechs, and regulators can help scale inclusion responsibly."
+    }
+  ],
+  "rc": [
+    {
+      "title": "Regulatory Sandbox",
+      "passage": "A regulatory sandbox is a controlled environment where firms can test innovative products with real users under regulatory oversight. It helps regulators learn about new models while ensuring consumer protection. Risks include unclear accountability and insufficient disclosures. Successful sandboxes define clear entry criteria, reporting norms, and exit strategies.",
+      "questions": [
+        {
+          "q": "A key purpose of a regulatory sandbox is:",
+          "options": ["Eliminate regulation", "Test innovations under oversight", "Only allow banks to innovate", "Replace consumer protection"],
+          "answerIndex": 1
+        },
+        {
+          "q": "One risk mentioned is:",
+          "options": ["Clear accountability", "Excessive disclosures", "Unclear accountability", "No oversight"],
+          "answerIndex": 2
+        }
+      ]
+    }
+  ]
+}

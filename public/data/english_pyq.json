@@ -1,0 +1,25 @@
+{
+  "essays": [
+    {
+      "year": "Sample",
+      "topic": "Financial literacy is essential for inclusive growth.",
+      "outline": [
+        "Define financial literacy + inclusive growth",
+        "Why it matters: savings, credit, fraud prevention",
+        "Role of digital payments and risks",
+        "Government/SEBI/RBI initiatives",
+        "Way forward + conclusion"
+      ],
+      "fullScoreAnswer": "INTRODUCTION:\nFinancial literacy refers to the ability to understand and use financial concepts such as budgeting, saving, credit, insurance and investments. Inclusive growth means growth whose benefits reach all sections of society. Financial literacy directly supports inclusive growth by enabling individuals to make informed decisions and protect themselves from exploitation.\n\nBODY:\nFirst, financially literate citizens plan budgets, save regularly and build emergency funds, which improves household stability. Second, they understand credit and interest, reducing over-borrowing and defaults. Third, literacy helps people recognize fraud, mis-selling and unrealistic returns—especially important in the era of social-media driven scams. Fourth, it promotes participation in formal financial systems: bank accounts, insurance, pension schemes and regulated investment avenues.\n\nWith digital payments expanding, literacy becomes even more critical. While UPI and online banking increase access, users must understand cyber hygiene, OTP safety, and grievance redressal mechanisms.\n\nInstitutions such as SEBI and RBI, along with government programs, have promoted investor awareness, simplified KYC processes and strengthened consumer protection. However, gaps remain in rural areas and among first-time investors.\n\nCONCLUSION:\nFinancial literacy is not only an economic skill but a tool of empowerment. Strengthening community-level training, school-level curriculum, and digital safety awareness can ensure that financial inclusion becomes meaningful and sustainable, ultimately supporting inclusive growth.",
+      "whyThisScores": [
+        "Clear definitions + relevance to inclusive growth",
+        "Balanced structure (intro–body–conclusion)",
+        "Uses finance-specific examples (credit, fraud, digital payments)",
+        "Formal tone, no unnecessary stories",
+        "Actionable way forward"
+      ]
+    }
+  ],
+  "precis": [],
+  "rc": []
+}

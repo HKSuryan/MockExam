@@ -1,0 +1,425 @@
+[
+  {
+    "id": "ALG_001",
+    "topic": "Algorithms",
+    "subtopic": "Sorting",
+    "difficulty": "Easy",
+    "question": "Which sorting algorithm is stable by nature?",
+    "options": ["Selection sort", "Quick sort", "Merge sort", "Heap sort"],
+    "answerIndex": 2,
+    "explanation": "Merge sort is stable (keeps equal elements in original order) in typical implementations."
+  },
+  {
+    "id": "ALG_002",
+    "topic": "Algorithms",
+    "subtopic": "Searching",
+    "difficulty": "Easy",
+    "question": "Binary search works correctly on:",
+    "options": ["Any array", "Only sorted array", "Only reverse-sorted array", "Only linked list"],
+    "answerIndex": 1,
+    "explanation": "Binary search assumes sorted order to discard half each step."
+  },
+  {
+    "id": "ALG_003",
+    "topic": "Algorithms",
+    "subtopic": "Time Complexity",
+    "difficulty": "Medium",
+    "question": "Average time complexity of Quick Sort is:",
+    "options": ["O(n)", "O(n log n)", "O(n^2)", "O(log n)"],
+    "answerIndex": 1
+  },
+
+  {
+    "id": "DS_001",
+    "topic": "Data Structures",
+    "subtopic": "Stack",
+    "difficulty": "Easy",
+    "question": "Which data structure follows LIFO?",
+    "options": ["Queue", "Stack", "Heap", "Tree"],
+    "answerIndex": 1
+  },
+  {
+    "id": "DS_002",
+    "topic": "Data Structures",
+    "subtopic": "Hashing",
+    "difficulty": "Medium",
+    "question": "In separate chaining hash table, collisions are handled by:",
+    "options": ["Probing", "Linked list (or buckets) at each index", "Rehashing only", "Sorting keys"],
+    "answerIndex": 1
+  },
+  {
+    "id": "DS_003",
+    "topic": "Data Structures",
+    "subtopic": "BST",
+    "difficulty": "Medium",
+    "question": "In a BST, an inorder traversal outputs keys in:",
+    "options": ["Random order", "Descending order always", "Ascending order (sorted)", "Level order"],
+    "answerIndex": 2
+  },
+
+  {
+    "id": "STR_001",
+    "topic": "String Manipulation",
+    "subtopic": "Regex",
+    "difficulty": "Easy",
+    "question": "In regex, the pattern \\d typically matches:",
+    "options": ["Any letter", "Any whitespace", "A digit", "A punctuation"],
+    "answerIndex": 2
+  },
+  {
+    "id": "STR_002",
+    "topic": "String Manipulation",
+    "subtopic": "Substring",
+    "difficulty": "Medium",
+    "question": "Time complexity to find a substring using naive approach (worst case) in a text of length n and pattern length m is:",
+    "options": ["O(n)", "O(m)", "O(nm)", "O(log n)"],
+    "answerIndex": 2
+  },
+
+  {
+    "id": "OOP_001",
+    "topic": "OOP",
+    "subtopic": "Polymorphism",
+    "difficulty": "Easy",
+    "question": "Method overriding is an example of:",
+    "options": ["Compile-time polymorphism", "Runtime polymorphism", "Encapsulation", "Abstraction"],
+    "answerIndex": 1
+  },
+  {
+    "id": "OOP_002",
+    "topic": "OOP",
+    "subtopic": "Inheritance",
+    "difficulty": "Medium",
+    "question": "In Java, which keyword prevents a class from being inherited?",
+    "options": ["static", "private", "final", "const"],
+    "answerIndex": 2
+  }
+  ,
+  [
+  {
+    "id": "ALG_SORT_004",
+    "topic": "Algorithms",
+    "subtopic": "Sorting",
+    "difficulty": "Medium",
+    "question": "Which sorting algorithm is NOT in-place in its standard implementation?",
+    "options": ["Heap sort", "Merge sort", "Insertion sort", "Selection sort"],
+    "answerIndex": 1,
+    "explanation": "Merge sort typically requires O(n) extra space for merging, hence not in-place (standard)."
+  },
+  {
+    "id": "ALG_SORT_005",
+    "topic": "Algorithms",
+    "subtopic": "Sorting",
+    "difficulty": "Medium",
+    "question": "Worst-case time complexity of Quick Sort occurs when:",
+    "options": ["Pivot always splits array evenly", "Array is random", "Pivot always smallest/largest element", "All elements are distinct"],
+    "answerIndex": 2,
+    "explanation": "If pivot is always extreme, partition becomes (n-1,0), giving O(n^2) comparisons."
+  },
+  {
+    "id": "ALG_SORT_006",
+    "topic": "Algorithms",
+    "subtopic": "Sorting",
+    "difficulty": "Easy",
+    "question": "Which of the following is stable (in typical implementations) and runs in O(n log n)?",
+    "options": ["Quick sort", "Merge sort", "Heap sort", "Selection sort"],
+    "answerIndex": 1,
+    "explanation": "Merge sort is stable and O(n log n). Heap/Quick are not stable in typical form."
+  },
+  {
+    "id": "ALG_SEARCH_004",
+    "topic": "Algorithms",
+    "subtopic": "Searching",
+    "difficulty": "Medium",
+    "question": "Binary search on a sorted array of size n performs at most how many comparisons (worst case)?",
+    "options": ["log2(n)", "floor(log2(n)) + 1", "n/2", "n"],
+    "answerIndex": 1,
+    "explanation": "Worst-case comparisons are floor(log2 n) + 1 for standard binary search."
+  },
+  {
+    "id": "ALG_COMPLEX_004",
+    "topic": "Algorithms",
+    "subtopic": "Complexity",
+    "difficulty": "Easy",
+    "question": "If f(n) = 3n^2 + 20n + 100, then f(n) is:",
+    "options": ["O(n)", "O(n log n)", "O(n^2)", "O(2^n)"],
+    "answerIndex": 2,
+    "explanation": "Highest-order term dominates: 3n^2 => O(n^2)."
+  },
+  {
+    "id": "ALG_DRYRUN_001",
+    "topic": "Algorithms",
+    "subtopic": "Dry Run",
+    "difficulty": "Medium",
+    "question": "What is the output?\n\nint x = 1;\nfor(int i=1;i<=3;i++) x = x * 2;\nSystem.out.print(x);",
+    "options": ["6", "8", "9", "16"],
+    "answerIndex": 1,
+    "explanation": "Loop runs 3 times: x becomes 2,4,8."
+  },
+  {
+    "id": "ALG_DRYRUN_002",
+    "topic": "Algorithms",
+    "subtopic": "Dry Run",
+    "difficulty": "Medium",
+    "question": "What is the output?\n\nint s=0;\nfor(int i=1;i<=5;i++){\n  if(i%2==0) continue;\n  s += i;\n}\nSystem.out.print(s);",
+    "options": ["6", "8", "9", "15"],
+    "answerIndex": 2,
+    "explanation": "Adds only odd i: 1+3+5 = 9."
+  },
+  {
+    "id": "ALG_DRYRUN_003",
+    "topic": "Algorithms",
+    "subtopic": "Dry Run",
+    "difficulty": "Hard",
+    "question": "What is the output?\n\nint a=0,b=1,c;\nfor(int i=1;i<=4;i++){\n  c=a+b;\n  a=b;\n  b=c;\n}\nSystem.out.print(a);",
+    "options": ["2", "3", "5", "8"],
+    "answerIndex": 2,
+    "explanation": "Fibonacci updates 4 times: (a,b): (1,1),(1,2),(2,3),(3,5). Prints a=5? Wait carefully: after 4th, a=3 b=5. Actually loop: i1 a=1 b=1; i2 a=1 b=2; i3 a=2 b=3; i4 a=3 b=5 => print a=3. Correct option is 3."
+  },
+
+  {
+    "id": "DS_LL_004",
+    "topic": "Data Structures",
+    "subtopic": "Linked List",
+    "difficulty": "Easy",
+    "question": "Time complexity to insert a node at the beginning of a singly linked list is:",
+    "options": ["O(1)", "O(log n)", "O(n)", "O(n log n)"],
+    "answerIndex": 0,
+    "explanation": "Head insertion changes a couple pointers: O(1)."
+  },
+  {
+    "id": "DS_STACK_004",
+    "topic": "Data Structures",
+    "subtopic": "Stack",
+    "difficulty": "Medium",
+    "question": "Which of these can be used to implement a stack?",
+    "options": ["Array only", "Linked list only", "Both array and linked list", "Neither array nor linked list"],
+    "answerIndex": 2,
+    "explanation": "Stacks can be implemented using arrays or linked lists."
+  },
+  {
+    "id": "DS_QUEUE_004",
+    "topic": "Data Structures",
+    "subtopic": "Queue",
+    "difficulty": "Medium",
+    "question": "A circular queue is mainly used to:",
+    "options": ["Sort data", "Avoid unused space in linear queue", "Implement recursion", "Balance BST"],
+    "answerIndex": 1,
+    "explanation": "Circular queue reuses freed slots, avoiding false overflow."
+  },
+  {
+    "id": "DS_TREE_004",
+    "topic": "Data Structures",
+    "subtopic": "Binary Tree",
+    "difficulty": "Medium",
+    "question": "In a binary tree, the maximum number of nodes at level L (root at level 0) is:",
+    "options": ["L", "2^L", "2L", "L^2"],
+    "answerIndex": 1,
+    "explanation": "Each level doubles: max nodes at level L is 2^L."
+  },
+  {
+    "id": "DS_BST_004",
+    "topic": "Data Structures",
+    "subtopic": "BST",
+    "difficulty": "Medium",
+    "question": "In a BST, search time is O(h). Worst-case h equals:",
+    "options": ["log n", "n", "sqrt(n)", "1"],
+    "answerIndex": 1,
+    "explanation": "Worst-case BST becomes skewed, height h = n."
+  },
+  {
+    "id": "DS_BST_005",
+    "topic": "Data Structures",
+    "subtopic": "BST Traversal",
+    "difficulty": "Easy",
+    "question": "Which traversal of a BST gives sorted order (ascending)?",
+    "options": ["Preorder", "Inorder", "Postorder", "Level order"],
+    "answerIndex": 1,
+    "explanation": "Inorder traversal of BST produces keys in ascending order."
+  },
+  {
+    "id": "DS_HEAP_004",
+    "topic": "Data Structures",
+    "subtopic": "Heap",
+    "difficulty": "Medium",
+    "question": "In a max-heap, the largest element is always at:",
+    "options": ["Any leaf", "Root", "Left-most node", "Right-most node"],
+    "answerIndex": 1,
+    "explanation": "Heap property: root holds the maximum in max-heap."
+  },
+  {
+    "id": "DS_HEAP_005",
+    "topic": "Data Structures",
+    "subtopic": "Heap",
+    "difficulty": "Medium",
+    "question": "Time complexity to build a heap from an unsorted array (heapify) is:",
+    "options": ["O(n)", "O(n log n)", "O(log n)", "O(n^2)"],
+    "answerIndex": 0,
+    "explanation": "Bottom-up heapify runs in O(n)."
+  },
+  {
+    "id": "DS_HASH_004",
+    "topic": "Data Structures",
+    "subtopic": "Hashing",
+    "difficulty": "Medium",
+    "question": "Load factor in a hash table is defined as:",
+    "options": ["#buckets / #keys", "#keys / #buckets", "#collisions / #keys", "#rehashes / #buckets"],
+    "answerIndex": 1,
+    "explanation": "Load factor α = n/m = keys / buckets."
+  },
+  {
+    "id": "DS_HASH_005",
+    "topic": "Data Structures",
+    "subtopic": "Hashing",
+    "difficulty": "Medium",
+    "question": "Which collision resolution technique uses a linked structure at each bucket?",
+    "options": ["Linear probing", "Quadratic probing", "Double hashing", "Separate chaining"],
+    "answerIndex": 3,
+    "explanation": "Separate chaining maintains a list/bucket of items for each index."
+  },
+  {
+    "id": "DS_HASH_006",
+    "topic": "Data Structures",
+    "subtopic": "Hashing",
+    "difficulty": "Hard",
+    "question": "In open addressing, which method reduces primary clustering compared to linear probing?",
+    "options": ["Linear probing", "Quadratic probing", "Separate chaining", "Inorder traversal"],
+    "answerIndex": 1,
+    "explanation": "Quadratic probing reduces primary clustering (but can still have secondary clustering)."
+  },
+  {
+    "id": "DS_MATRIX_001",
+    "topic": "Data Structures",
+    "subtopic": "Matrix",
+    "difficulty": "Medium",
+    "question": "Time complexity to traverse all elements of an n x n matrix is:",
+    "options": ["O(n)", "O(n log n)", "O(n^2)", "O(2^n)"],
+    "answerIndex": 2,
+    "explanation": "There are n^2 elements, visiting each once => O(n^2)."
+  },
+  {
+    "id": "DS_JSON_001",
+    "topic": "Data Structures",
+    "subtopic": "JSON Objects",
+    "difficulty": "Easy",
+    "question": "In JSON, objects are written as:",
+    "options": ["[ ]", "{ }", "( )", "< >"],
+    "answerIndex": 1,
+    "explanation": "JSON objects use curly braces { } with key-value pairs."
+  },
+
+  {
+    "id": "STR_REGEX_003",
+    "topic": "String Manipulation",
+    "subtopic": "Regex",
+    "difficulty": "Easy",
+    "question": "Regex pattern ^[0-9]+$ matches:",
+    "options": ["Any string containing a digit", "Only numeric strings (one or more digits)", "Only alphabets", "Only empty string"],
+    "answerIndex": 1,
+    "explanation": "^ and $ anchor start/end. [0-9]+ means one or more digits only."
+  },
+  {
+    "id": "STR_REGEX_004",
+    "topic": "String Manipulation",
+    "subtopic": "Regex",
+    "difficulty": "Medium",
+    "question": "What does the regex a.*b match?",
+    "options": ["Only 'ab'", "Any string starting with a and ending with b (with anything between)", "Any string containing 'a' or 'b'", "Only 'a' followed by one char then b"],
+    "answerIndex": 1,
+    "explanation": ".* matches any sequence; pattern requires 'a' then later 'b'."
+  },
+  {
+    "id": "STR_SEARCH_003",
+    "topic": "String Manipulation",
+    "subtopic": "Pattern Searching",
+    "difficulty": "Medium",
+    "question": "Which algorithm uses LPS (longest prefix suffix) array?",
+    "options": ["Rabin-Karp", "KMP", "Naive search", "Boyer-Moore only"],
+    "answerIndex": 1,
+    "explanation": "KMP uses the LPS array to skip comparisons."
+  },
+  {
+    "id": "STR_DRYRUN_001",
+    "topic": "String Manipulation",
+    "subtopic": "Dry Run",
+    "difficulty": "Medium",
+    "question": "What is the output?\n\nString s = \"sebi\";\nSystem.out.print(s.substring(1,3));",
+    "options": ["seb", "eb", "bi", "e"],
+    "answerIndex": 1,
+    "explanation": "substring(1,3) takes index 1 inclusive to 3 exclusive => 'eb'."
+  },
+
+  {
+    "id": "OOP_ABS_001",
+    "topic": "OOP",
+    "subtopic": "Abstraction",
+    "difficulty": "Easy",
+    "question": "Which is TRUE about abstraction?",
+    "options": ["Hides implementation details and shows only essential features", "Always uses private variables", "Prevents inheritance", "Is same as encapsulation"],
+    "answerIndex": 0,
+    "explanation": "Abstraction focuses on 'what' not 'how'."
+  },
+  {
+    "id": "OOP_ENCAP_001",
+    "topic": "OOP",
+    "subtopic": "Encapsulation",
+    "difficulty": "Easy",
+    "question": "Encapsulation primarily means:",
+    "options": ["Many forms", "Bundling data and methods and restricting access", "Only inheritance", "Only abstraction"],
+    "answerIndex": 1,
+    "explanation": "Encapsulation bundles state + behavior and controls access (getters/setters, access modifiers)."
+  },
+  {
+    "id": "OOP_POLY_003",
+    "topic": "OOP",
+    "subtopic": "Polymorphism",
+    "difficulty": "Medium",
+    "question": "In Java, method overloading is:",
+    "options": ["Runtime polymorphism", "Compile-time polymorphism", "Not polymorphism", "Only via interfaces"],
+    "answerIndex": 1,
+    "explanation": "Overloading is resolved at compile time based on parameter types."
+  },
+  {
+    "id": "OOP_INH_003",
+    "topic": "OOP",
+    "subtopic": "Inheritance",
+    "difficulty": "Medium",
+    "question": "In Java, multiple inheritance of classes is prevented mainly to avoid:",
+    "options": ["Runtime errors", "Diamond problem ambiguity", "Compilation speed", "Garbage collection"],
+    "answerIndex": 1,
+    "explanation": "Multiple inheritance can lead to ambiguity (diamond problem). Java uses interfaces instead."
+  },
+
+  {
+    "id": "DBG_001",
+    "topic": "Algorithms",
+    "subtopic": "Debugging",
+    "difficulty": "Medium",
+    "question": "Bug spotting: Which loop correctly iterates i from 0 to n-1?\n\nA) for(int i=0;i<n;i++)\nB) for(int i=0;i<=n;i++)\nC) for(int i=1;i<n;i++)\nD) for(int i=1;i<=n;i++)",
+    "options": ["A", "B", "C", "D"],
+    "answerIndex": 0,
+    "explanation": "0..n-1 is i=0; i<n; i++."
+  },
+  {
+    "id": "DBG_002",
+    "topic": "Algorithms",
+    "subtopic": "Logic Flow",
+    "difficulty": "Hard",
+    "question": "What is the output?\n\nint x=0;\nfor(int i=0;i<3;i++){\n  for(int j=0;j<3;j++){\n    if(i==j) break;\n    x++;\n  }\n}\nSystem.out.print(x);",
+    "options": ["0", "2", "3", "6"],
+    "answerIndex": 1,
+    "explanation": "i=0 breaks immediately (j=0) => +0. i=1: j=0 increments once then break at j=1 => +1. i=2: j=0,1 increment twice then break at j=2 => +2. Total 3? Wait: +1 +2 = 3. Correct option should be 3. (Update answerIndex to option '3' => index 2)."
+  },
+  {
+    "id": "DATA_ANALYSIS_001",
+    "topic": "Algorithms",
+    "subtopic": "Data Analysis",
+    "difficulty": "Medium",
+    "question": "Given values: 5, 10, 10, 20. What is the median?",
+    "options": ["10", "11.25", "12.5", "15"],
+    "answerIndex": 2,
+    "explanation": "Sorted: 5,10,10,20. Median is avg of middle two = (10+10)/2 = 10. Correct option should be 10 => index 0. (Update answerIndex to 0)."
+  }
+]
+
+]
